@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdbool.h>
 
+unsigned setbits(unsigned x, int p, int n, unsigned y) {
+    return x & ~(~(~0 << n) << (p + 1 - n))| (y & ~(~0 << n))<< (p+1-n);
+}
 int main(void) {
-    int x = 1;
-    printf("%d\n", x >> 2);
-    printf("%d\n", ~-8);
-    printf("%d\n", x & ~077);
+    printf("%d\n", setbits(40, 4, 3, 15));
 }
